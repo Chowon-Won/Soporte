@@ -80,6 +80,14 @@ h2{font-size:clamp(24px,5vw,32px);letter-spacing:-.02em;line-height:1.15;margin:
 .summary b{color:#fff}
 footer{padding:30px 0 40px;color:var(--mut);font-size:13px;text-align:center;line-height:1.7}
 .hide{display:none!important}
+.field{margin-top:16px}
+.field label{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:6px}
+.field input{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:#fff;font:inherit;font-size:16px}
+.field input:focus{outline:none;border-color:var(--y)}
+.field input::placeholder{color:rgba(207,224,255,.5)}
+.contact{margin-top:24px}
+.contact h3{font-size:19px;margin:0}
+.btn.off{opacity:.35;pointer-events:none}
 @media (max-width:520px){.opts{grid-template-columns:1fr}.perks{grid-template-columns:1fr 1fr 1fr}.perks div{padding:12px 10px;font-size:12px}.perks b{font-size:17px}}
 </style>
 </head>
@@ -94,7 +102,7 @@ footer{padding:30px 0 40px;color:var(--mut);font-size:13px;text-align:center;lin
   <section id="intro" class="q">
     <span class="pill">✦ Cotización Inteligente</span>
     <h1>¿Cuánto cuesta <span class="s">tu página web?</span></h1>
-    <p class="lead">Responde 9 preguntas rápidas tocando las opciones, sin escribir nada, y recibe al instante tu cotización personalizada.</p>
+    <p class="lead">Responde 9 preguntas rápidas tocando las opciones y recibe al instante tu cotización personalizada.</p>
     <button class="btn" id="start" type="button">Empezar mi cotización →</button>
     <div class="perks">
       <div><b>1 min</b>Solo tocas opciones</div>
@@ -133,6 +141,11 @@ footer{padding:30px 0 40px;color:var(--mut);font-size:13px;text-align:center;lin
       </div>
       <div class="note ok" style="margin-top:12px">🛠 <b>1 año de mantenimiento GRATIS.</b> Luego RD$3,000 al año para cambios, soporte y mantener tu web en línea.</div>
     </div>
+    <div class="contact">
+      <h3>¿A nombre de quién te la enviamos?</h3>
+      <div class="field"><label for="cNombre">Tu nombre</label><input id="cNombre" type="text" autocomplete="name" placeholder="Ej: María Pérez"></div>
+      <div class="field"><label for="cCorreo">Tu correo electrónico</label><input id="cCorreo" type="email" autocomplete="email" inputmode="email" placeholder="Ej: maria@gmail.com"></div>
+    </div>
     <div class="cta">
       <a class="btn wa" id="sendWa" href="#" target="_blank" rel="noopener">💬 Enviar mi cotización por WhatsApp</a>
       <a class="btn ghost" id="sendMail" href="#">✉ Enviar por correo</a>
@@ -164,7 +177,7 @@ footer{padding:30px 0 40px;color:var(--mut);font-size:13px;text-align:center;lin
       {e:'🏡',l:'Bienes raíces o construcción',p:0},
       {e:'🎓',l:'Educación, iglesia u ONG',p:0},
       {e:'🎨',l:'Marca personal o portafolio',s:'Artista, fotógrafo, creador…',p:0},
-      {e:'✨',l:'Otro tipo de negocio',p:0}]},
+      {e:'✨',l:'Otro tipo de negocio',p:0,otro:1}]},
     {id:'meta',multi:true,t:'¿Para qué quieres tu página web?',h:'Puedes elegir varias.',opts:[
       {e:'🔎',l:'Que me encuentren en Google',inc:1},
       {e:'💬',l:'Recibir clientes por WhatsApp',inc:1},
@@ -214,6 +227,9 @@ footer{padding:30px 0 40px;color:var(--mut);font-size:13px;text-align:center;lin
   ];
   var A={}, i=0;
   var $=function(id){return document.getElementById(id)};
+  function esc(v){return String(v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function esOtro(){return A.tipo&&Q[0].opts[A.tipo[0]].otro}
+  function listo(){var sel=A[Q[i].id]||[]; if(!sel.length)return false; if(Q[i].id==='tipo'&&esOtro())return !!(A.otro||'').trim(); return true}
   function fmt(n){return 'RD$'+Math.round(n).toLocaleString('en-US')}
   function show(id){['intro','quiz','result'].forEach(function(s){$(s).classList.toggle('hide',s!==id)});window.scrollTo({top:0,behavior:'smooth'})}
 
@@ -239,20 +255,24 @@ footer{padding:30px 0 40px;color:var(--mut);font-size:13px;text-align:center;lin
     q.opts.forEach(function(o,ix){
       h+='<button type="button" class="opt'+(sel.indexOf(ix)>-1?' on':'')+'" data-ix="'+ix+'"><span class="e">'+o.e+'</span><span><b>'+o.l+'</b>'+(o.s?'<small>'+o.s+'</small>':'')+(o.tag?'<span class="tag">'+o.tag+'</span>':'')+'</span></button>';
     });
-    $('qbox').innerHTML=h+'</div></div>';
+    h+='</div>';
+    if(q.id==='tipo'&&esOtro()) h+='<div class="field"><label for="otroTxt">¿Qué tipo de negocio es?</label><input id="otroTxt" type="text" maxlength="80" placeholder="Ej: renta de four wheel y pasolas" value="'+esc(A.otro||'')+'"></div>';
+    $('qbox').innerHTML=h+'</div>';
     $('back').style.visibility='visible';
-    $('next').disabled=!sel.length;
+    $('next').disabled=!listo();
+    var ot=$('otroTxt');
+    if(ot){ot.addEventListener('input',function(){A.otro=ot.value;$('next').disabled=!listo()});ot.addEventListener('keydown',function(e){if(e.key==='Enter')next()})}
     $('next').textContent= i===Q.length-1 ? 'Ver mi cotización ✓' : 'Siguiente →';
     Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(b){
       b.addEventListener('click',function(){
         var ix=+b.getAttribute('data-ix'), cur=A[q.id]||[];
         if(q.multi){var p=cur.indexOf(ix); if(p>-1)cur.splice(p,1); else cur.push(ix); A[q.id]=cur; render();}
-        else{A[q.id]=[ix]; render(); setTimeout(next,260);}
+        else{A[q.id]=[ix]; render(); if(q.opts[ix].otro) $('otroTxt').focus(); else setTimeout(next,260);}
       });
     });
   }
-  function next(){ if(!(A[Q[i].id]||[]).length)return; if(i<Q.length-1){i++;render();window.scrollTo({top:0,behavior:'smooth'})} else result(); }
-  function txt(k){var q=Q.filter(function(x){return x.id===k})[0];return (A[k]||[]).map(function(ix){return q.opts[ix].l}).join(', ')}
+  function next(){ if(!listo())return; if(i<Q.length-1){i++;render();window.scrollTo({top:0,behavior:'smooth'})} else result(); }
+  function txt(k){if(k==='tipo'&&esOtro())return 'Otro: '+(A.otro||'').trim(); var q=Q.filter(function(x){return x.id===k})[0];return (A[k]||[]).map(function(ix){return q.opts[ix].l}).join(', ')}
 
   function result(){
     var c=calc(), b=Q[8].opts[A.pres[0]], total=c.total;
@@ -273,19 +293,31 @@ footer{padding:30px 0 40px;color:var(--mut);font-size:13px;text-align:center;lin
     var h1=Math.round(total/2/100)*100;
     $('rHalf1').textContent=fmt(h1); $('rHalf2').textContent=fmt(total-h1);
     var rows=[['Negocio',txt('tipo')],['Objetivo',txt('meta')],['Tamaño',txt('tam')],['Funciones',txt('func')],['Textos y fotos',txt('cont')],['Logo',txt('logo')],['Estilo',txt('estilo')],['Entrega',txt('tiempo')],['Presupuesto',txt('pres')]];
-    $('rSummary').innerHTML='<b>Tus respuestas</b><br>'+rows.map(function(r){return '<b>'+r[0]+':</b> '+r[1]}).join('<br>');
-    var plain='Hola ViRav Studio 👋 Hice la *Cotización Inteligente* y quiero mi página web.\n\n'+
-      rows.map(function(r){return '• *'+r[0]+':* '+r[1]}).join('\n')+
-      '\n\n💰 *Cotización estimada: '+fmt(total)+'* ('+planName(total)+')\nMi nombre es: ';
-    $('sendWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(plain);
-    $('sendMail').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Cotización Inteligente — '+fmt(total))+'&body='+encodeURIComponent(plain.replace(/\*/g,''));
+    $('rSummary').innerHTML='<b>Tus respuestas</b><br>'+rows.map(function(r){return '<b>'+r[0]+':</b> '+esc(r[1])}).join('<br>');
+    envio={rows:rows,total:total};
+    enlaces();
     $('bar').style.width='100%';
     show('result');
   }
+  var envio=null;
+  function enlaces(){
+    if(!envio)return;
+    var nom=$('cNombre').value.trim(), mail=$('cCorreo').value.trim();
+    var ok=nom.length>1&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail);
+    var plain='Hola ViRav Studio 👋 Hice la *Cotización Inteligente* y quiero mi página web.\n\n'+
+      envio.rows.map(function(r){return '• *'+r[0]+':* '+r[1]}).join('\n')+
+      '\n\n💰 *Cotización estimada: '+fmt(envio.total)+'* ('+planName(envio.total)+')\n'+
+      'Mi nombre es: '+nom+'\n📧 Correo: '+mail;
+    $('sendWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(plain);
+    $('sendMail').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Cotización Inteligente — '+fmt(envio.total))+'&body='+encodeURIComponent(plain.replace(/\*/g,''));
+    $('sendWa').classList.toggle('off',!ok); $('sendMail').classList.toggle('off',!ok);
+  }
+  $('cNombre').addEventListener('input',enlaces);
+  $('cCorreo').addEventListener('input',enlaces);
   $('start').addEventListener('click',function(){i=0;show('quiz');render()});
   $('next').addEventListener('click',next);
   $('back').addEventListener('click',function(){ if(i>0){i--;render()} else show('intro') });
-  $('restart').addEventListener('click',function(){A={};i=0;show('intro')});
+  $('restart').addEventListener('click',function(){A={};i=0;envio=null;$('cNombre').value='';$('cCorreo').value='';show('intro')});
 })();
 </script>
 </body>
