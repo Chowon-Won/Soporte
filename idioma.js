@@ -101,6 +101,7 @@ var D={
 var LS=['es','en','fr'],lang='es',items=[],subs=[];
 try{var q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('virav_lang');lang=LS.indexOf(q)>-1?q:LS.indexOf(s)>-1?s:'es'}catch(e){}
 function T(s,v){var r=s,d=D.hasOwnProperty(s)&&D[s];if(lang!=='es'){if(d)r=d[lang==='en'?0:1];else if(window.VR_MISS)window.VR_MISS.push(s)}
+  if(lang==='fr')r=r.replace(/ ([?!:%»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');
   return v?r.replace(/\{(\w)\}/g,function(_,k){return v[k]}):r}
 function add(get,set){var o=get();if(o==null)return;var k=o.trim().replace(/\s+/g,' ');if(D.hasOwnProperty(k)){var a=o.match(/^\s*/)[0],z=o.match(/\s*$/)[0];items.push(function(){set(a+T(k)+z)})}else if(window.VR_MISS&&/[a-záéíóúñ]{3}/i.test(k))window.VR_MISS.push(k)}
 function scan(root){
