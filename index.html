@@ -3,329 +3,137 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cotización Inteligente — ViRav Studio</title>
-<meta name="description" content="Responde unas preguntas y recibe al instante la cotización de tu página web. ViRav Studio, Las Terrenas, Samaná.">
-<meta property="og:title" content="Cotización Inteligente — ViRav Studio">
-<meta property="og:description" content="Descubre en 1 minuto cuánto cuesta tu página web. Solo toca las opciones.">
+<title>ViRav Studio — Páginas web a la medida en Las Terrenas</title>
+<meta name="description" content="Hacemos páginas web a la medida para negocios, desde RD$4,000, con dominio .com y 1 año de mantenimiento gratis. Mira demos y cotiza en 1 minuto.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://virav-cotizacion.netlify.app/">
+<meta property="og:title" content="Tu negocio, con su propia página web">
+<meta property="og:description" content="Mira demos y descubre cuánto cuesta la tuya en 1 minuto. Desde RD$4,000.">
+<meta property="og:image" content="https://virav-cotizacion.netlify.app/img/compartir.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f1b3d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd36b'/%3E%3Cstop offset='.5' stop-color='%23ff7a59'/%3E%3Cstop offset='1' stop-color='%237c5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='11' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f1b3d;--bg2:#1d2f6b;--teal:#0b6e78;--y:#ffd36b;--txt:#fff;--mut:#cfe0ff;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--wa:#25d366}
-*{box-sizing:border-box}
-html{background:#0f1b3d linear-gradient(160deg,#0f1b3d 0%,#1d2f6b 55%,#0b6e78 100%) no-repeat;background-size:100% 100%;min-height:100%}
-body{margin:0;min-height:100vh}
-body{font-family:Inter,system-ui,sans-serif;color:var(--txt);-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{max-width:720px;margin:0 auto;padding:0 20px}
-header{padding:22px 0;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none}
-.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--y),#ff7a59,#7c5cff)}
-.hd-wa{font-size:14px;color:var(--mut);text-decoration:none}
-.hd-r{display:flex;align-items:center;gap:14px}
-.cur{display:flex;background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:999px;padding:3px}
-.cur button{border:0;background:transparent;color:var(--mut);font:inherit;font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:34px}
-.cur button.on{background:var(--y);color:var(--bg)}
-.rate{font-size:12.5px;color:#666;margin-top:10px}
-.s{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;color:var(--y)}
-h1{font-size:clamp(38px,8vw,60px);line-height:1;letter-spacing:-.035em;margin:18px 0 16px;font-weight:800}
-h2{font-size:clamp(24px,5vw,32px);letter-spacing:-.02em;line-height:1.15;margin:0 0 6px}
-.lead{color:var(--mut);font-size:18px;line-height:1.55;margin:0 0 26px}
-.pill{display:inline-block;background:rgba(255,211,107,.15);color:var(--y);border:1px solid rgba(255,211,107,.35);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:17px;border-radius:14px;padding:16px 24px;background:var(--y);color:var(--bg);text-decoration:none;transition:transform .15s,opacity .15s}
-.btn:active{transform:scale(.98)}
-.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
-.btn.wa{background:var(--wa);color:#fff}
-.btn[disabled]{opacity:.35;pointer-events:none}
-.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:28px 0}
-.perks div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:14px;color:var(--mut)}
-.perks b{display:block;color:#fff;font-size:20px;margin-bottom:2px}
-/* quiz */
-.top{position:sticky;top:0;z-index:5;padding:14px 0 10px;background:linear-gradient(var(--bg) 70%,transparent)}
-.bar{height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--y),#ff7a59);border-radius:99px;transition:width .35s}
-.step-n{font-size:13px;color:var(--mut);margin-top:8px;display:flex;justify-content:space-between}
-.q{animation:in .35s ease both}
-@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.hint{color:var(--mut);font-size:15px;margin:0 0 18px}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.opts.one{grid-template-columns:1fr}
-.opt{position:relative;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 16px 16px 16px;color:#fff;font:inherit;cursor:pointer;display:flex;gap:12px;align-items:flex-start;transition:border-color .15s,background .15s,transform .1s;min-height:74px}
-.opt:active{transform:scale(.985)}
-.opt .e{font-size:26px;line-height:1;flex:none}
-.opt b{display:block;font-size:16px;line-height:1.25}
-.opt small{display:block;color:var(--mut);font-size:13px;margin-top:4px;line-height:1.35}
-.opt .tag{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--y)}
-.opt.on{border-color:var(--y);background:rgba(255,211,107,.12)}
-.opt.on::after{content:"✓";position:absolute;top:10px;right:12px;width:22px;height:22px;border-radius:50%;background:var(--y);color:var(--bg);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
-.nav{display:flex;gap:10px;margin:26px 0 40px}
-.nav .btn{flex:1}
-.nav .back{flex:0 0 auto}
-/* result */
-.res{background:#fff;color:var(--bg);border-radius:26px;padding:28px 24px;margin-top:8px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
-.res .k{font-size:13px;font-weight:700;letter-spacing:.1em;color:#1d2f6b;text-transform:uppercase}
-.price{font-size:clamp(46px,12vw,68px);font-weight:800;letter-spacing:-.035em;line-height:1;margin:8px 0 4px}
-.range{color:#555;font-size:15px}
-.plan{display:inline-block;background:var(--bg);color:var(--y);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;margin-top:14px}
-.lines{margin:20px 0 0;padding:0;list-style:none;border-top:1px solid #e6e8f0}
-.lines li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #e6e8f0;font-size:15px}
-.lines li span:last-child{font-weight:700;white-space:nowrap}
-.lines li.inc span:last-child{color:#0a8a4a}
-.note{border-radius:16px;padding:16px;margin-top:18px;font-size:15px;line-height:1.5}
-.note.ok{background:#e9f9ef;color:#0b5a32}
-.note.warn{background:#fff5dc;color:#6b4b00}
-.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.pay div{background:#f3f5fb;border-radius:14px;padding:14px;font-size:14px;color:#444}
-.pay b{display:block;color:var(--bg);font-size:20px}
-.cta{display:grid;gap:10px;margin:22px 0 10px}
-.cta .btn{width:100%}
-.small{font-size:13px;color:var(--mut);text-align:center;line-height:1.5}
-.summary{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px;font-size:14px;color:var(--mut);line-height:1.6}
-.summary b{color:#fff}
-footer{padding:30px 0 40px;color:var(--mut);font-size:13px;text-align:center;line-height:1.7}
-.hide{display:none!important}
-@media (max-width:420px){.hd-wa span{display:none}}
-@media (max-width:520px){.opts{grid-template-columns:1fr}.perks{grid-template-columns:1fr 1fr 1fr}.perks div{padding:12px 10px;font-size:12px}.perks b{font-size:17px}}
+:root{--navy:#0f1b3d;--teal:#0b6e78;--y:#ffd36b;--ink:#14203f;--mut:#51607f}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}p,h1,h2,h3{margin:0}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}h2{font-size:clamp(32px,5vw,48px)}
+h1 em{font:italic 500 1.12em/1 "Cormorant Garamond",Georgia,serif;color:var(--y);letter-spacing:-.02em}
+.w{max-width:1160px;margin:auto;padding-inline:20px}.sec{padding-block:clamp(56px,8vw,104px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 26px;border-radius:14px;background:var(--y);color:var(--navy);font-weight:700;font-size:17px;text-decoration:none;text-align:center}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+:focus-visible{outline:3px solid #ff7a59;outline-offset:3px}
+
+.top{background:linear-gradient(160deg,#0f1b3d 0%,#1d2f6b 55%,#0b6e78 100%);color:#fff;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--y),#ff7a59,#7c5cff)}
+.bar nav{display:flex;gap:22px}.bar nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 0}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:34px}
+.hero h1{font-size:clamp(42px,6.2vw,70px)}.hero p{font-size:19px;color:#d8e5ff;margin:22px 0 28px;max-width:33em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}.hero .fine{font-size:15px;margin:18px 0 56px}
+.ph{position:relative;height:540px;align-self:end}.ph img{position:absolute;width:44%;border:7px solid #0a1230;border-radius:34px;box-shadow:0 24px 60px #0006}
+.ph img:nth-child(1){left:0;top:92px;transform:rotate(-5deg)}.ph img:nth-child(2){right:0;top:92px;transform:rotate(5deg)}.ph img:nth-child(3){left:27%;top:14px;width:47%}
+
+.sub{color:var(--mut);font-size:18px;margin-top:14px;max-width:38em}
+.demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px;margin-top:40px}
+.demos a{color:inherit;text-decoration:none}.demos img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;box-shadow:0 0 0 1px #14203f1f,0 12px 28px #14203f1c;transition:transform .2s}.demos a:hover img{transform:translateY(-5px)}
+.demos b{display:block;font-size:19px;margin-top:14px}.demos span{color:var(--mut);font-size:16px}
+
+.inc{background:var(--navy);color:#fff}.inc .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px 72px}
+.inc ul{list-style:none;margin:0;padding:0}.inc li{padding:18px 0;border-top:1px solid #ffffff2b}.inc li:first-child{border:0;padding-top:0}.inc b{display:block;font-size:20px}.inc li span{color:#cfe0ff}
+
+.steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;counter-reset:s}
+.steps li{counter-increment:s;color:var(--mut);font-size:16px}.steps li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:20px;margin-bottom:16px}.steps b{display:block;color:var(--ink);font-size:20px;margin-bottom:4px}
+
+.price{background:var(--y)}.price .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 64px;align-items:center}
+.price strong{display:block;font-size:clamp(60px,10vw,112px);line-height:1.2;letter-spacing:-.05em}.price p+p{margin-top:12px}.price .btn{background:var(--navy);color:#fff;margin-top:24px}
+
+details{border-top:1px solid #14203f2b}details:last-child{border-bottom:1px solid #14203f2b}summary{cursor:pointer;font-weight:700;font-size:19px;padding:20px 0}details p{padding:0 0 22px;color:var(--mut);max-width:44em}.faq{margin-top:34px}
+
+footer{background:linear-gradient(160deg,#0f1b3d,#1d2f6b 55%,#0b6e78);color:#fff}footer h2{max-width:14em}footer .cta{margin:28px 0 56px}.con{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:16px;color:#d8e5ff}.con a{color:#fff;padding:8px 0}.con span{padding:8px 0}
+@media(max-width:860px){.hero,.inc .w,.price .w{grid-template-columns:minmax(0,1fr)}.hero{padding-top:18px}.hero .fine{margin-bottom:0}.ph{height:min(104vw,540px);max-width:520px;width:100%;margin:auto}.ph img{border-width:5px;border-radius:26px}.ph img:nth-child(-n+2){top:60px}.demos,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.demos{gap:26px 16px}}
+@media(max-width:560px){.bar nav a:not(:first-child){display:none}.hero .btn{width:100%}.steps{grid-template-columns:minmax(0,1fr)}.steps li{display:grid;grid-template-columns:46px 1fr;column-gap:16px}.steps li::before{grid-row:span 2;margin:0}.demos b{font-size:17px;line-height:1.25;margin-top:10px}.demos span{display:block;font-size:14px;line-height:1.35;margin-top:3px}.demos img{border-radius:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <a class="brand" href="./"><i></i>ViRav Studio</a>
-    <div class="hd-r">
-      <div class="cur" role="group" aria-label="Moneda">
-        <button type="button" data-cur="DOP" aria-pressed="true">RD$</button>
-        <button type="button" data-cur="USD" aria-pressed="false">US$</button>
-      </div>
-      <a class="hd-wa" href="https://wa.me/18292764724" target="_blank" rel="noopener" aria-label="WhatsApp 829-276-4724">💬<span> 829-276-4724</span></a>
-    </div>
-  </header>
+<header class="top"><div class="w">
+  <div class="bar"><a class="brand" href="./"><i></i>ViRav Studio</a><nav aria-label="Secciones"><a href="#demos">Demos</a><a href="#incluye">Qué incluye</a><a href="#precio">Precio</a></nav></div>
+  <div class="hero">
+    <div><h1>Tu negocio, con su <em>propia página web</em></h1>
+      <p>La hacemos a tu medida para que te encuentren, vean lo que ofreces y te escriban. Mira cuánto cuesta la tuya en 1 minuto, sin compromiso.</p>
+      <div class="cta"><a class="btn" href="cotizacion/">Cotizar mi página</a><a class="btn line" href="#demos">Ver demos</a></div>
+      <p class="fine">Desde RD$4,000 (unos US$65), con dominio .com.</p></div>
+    <div class="ph"><img src="img/movil-constructora.jpg" width="585" height="1200" alt="Demo de una constructora en el celular"><img src="img/movil-gimnasio.jpg" width="585" height="1200" alt="Demo de un gimnasio en el celular"><img src="img/movil-dental.jpg" width="585" height="1200" alt="Demo de una clínica dental en el celular"></div>
+  </div>
+</div></header>
 
-  <!-- INICIO -->
-  <section id="intro" class="q">
-    <span class="pill">✦ Cotización Inteligente</span>
-    <h1>¿Cuánto cuesta <span class="s">tu página web?</span></h1>
-    <p class="lead">Responde 9 preguntas rápidas tocando las opciones, sin escribir nada, y recibe al instante tu cotización personalizada.</p>
-    <button class="btn" id="start" type="button">Empezar mi cotización →</button>
-    <div class="perks">
-      <div><b>1 min</b>Solo tocas opciones</div>
-      <div><b id="perkFrom">RD$4,000</b>Precio desde</div>
-      <div><b>1 año</b>Mantenimiento gratis</div>
-    </div>
-  </section>
+<main>
+<section class="sec" id="demos"><div class="w">
+  <h2>Ábrelas y pruébalas</h2>
+  <p class="sub">Son demos de negocios inventados. La tuya llevará tu nombre, tus fotos, tus colores y tus precios.</p>
+  <div class="demos">
+    <a href="demos/spa.html"><img src="img/spa.jpg" width="640" height="400" alt=""><b>Spa y salón</b><span>Citas en tres idiomas</span></a>
+    <a href="demos/restaurante.html"><img src="img/restaurante.jpg" width="640" height="400" alt=""><b>Restaurante</b><span>Menú y reservas</span></a>
+    <a href="demos/constructora.html"><img src="img/constructora.jpg" width="640" height="400" alt=""><b>Constructora</b><span>Proyectos y presupuesto</span></a>
+    <a href="demos/clinica-dental.html"><img src="img/clinica-dental.jpg" width="640" height="400" alt="" loading="lazy"><b>Clínica dental</b><span>Tratamientos y citas</span></a>
+    <a href="demos/hotel.html"><img src="img/hotel.jpg" width="640" height="400" alt="" loading="lazy"><b>Hotel</b><span>Habitaciones y estancias</span></a>
+    <a href="demos/excursiones.html"><img src="img/excursiones.jpg" width="640" height="400" alt="" loading="lazy"><b>Excursiones</b><span>Catálogo de tours</span></a>
+    <a href="demos/decoracion.html"><img src="img/decoracion.jpg" width="640" height="400" alt="" loading="lazy"><b>Muebles y decoración</b><span>Galería de trabajos</span></a>
+    <a href="demos/panaderia.html"><img src="img/panaderia.jpg" width="640" height="400" alt="" loading="lazy"><b>Panadería</b><span>Menú y encargos</span></a>
+    <a href="demos/barberia.html"><img src="img/barberia.jpg" width="640" height="400" alt="" loading="lazy"><b>Barbería</b><span>Servicios y precios</span></a>
+    <a href="demos/gimnasio.html"><img src="img/gimnasio.jpg" width="640" height="400" alt="" loading="lazy"><b>Gimnasio</b><span>Horario de clases</span></a>
+    <a href="demos/joyeria.html"><img src="img/joyeria.jpg" width="640" height="400" alt="" loading="lazy"><b>Joyería</b><span>Catálogo de piezas</span></a>
+    <a href="demos/taller.html"><img src="img/taller.jpg" width="640" height="400" alt="" loading="lazy"><b>Taller mecánico</b><span>Servicios y citas</span></a>
+  </div>
+  <p class="sub" style="margin-top:40px">¿Tu negocio no está aquí? También lo hacemos: cada página se diseña desde tu cotización.</p>
+</div></section>
 
-  <!-- PREGUNTAS -->
-  <section id="quiz" class="hide">
-    <div class="top">
-      <div class="bar"><i id="bar"></i></div>
-      <div class="step-n"><span id="stepn">Pregunta 1 de 9</span><span id="live"></span></div>
-    </div>
-    <div id="qbox"></div>
-    <div class="nav">
-      <button class="btn ghost back" id="back" type="button">←</button>
-      <button class="btn" id="next" type="button" disabled>Siguiente →</button>
-    </div>
-  </section>
+<section class="sec inc" id="incluye"><div class="w">
+  <h2>Qué recibes</h2>
+  <ul>
+    <li><b>Tu dominio .com, a tu nombre</b><span>La dirección de tu negocio en internet es tuya.</span></li>
+    <li><b>Botón de WhatsApp</b><span>Tus clientes te escriben con un toque.</span></li>
+    <li><b>Diseño para el celular</b><span>Se lee y se usa bien en teléfono, tableta y computadora.</span></li>
+    <li><b>Lo que tu negocio necesite</b><span>Mapa, galería y menú van incluidos. Reservas, tienda en línea u otro idioma se suman al cotizar.</span></li>
+    <li><b>1 año de mantenimiento gratis</b><span>Cambios, soporte y tu página en línea. Después cuesta RD$3,000 al año.</span></li>
+  </ul>
+</div></section>
 
-  <!-- RESULTADO -->
-  <section id="result" class="hide q">
-    <span class="pill">✦ Tu cotización está lista</span>
-    <h2 style="margin-top:16px">Esto es lo que <span class="s">recomendamos</span> para ti</h2>
-    <div class="res">
-      <div class="k">Cotización estimada</div>
-      <div class="price" id="rPrice">RD$0</div>
-      <div class="range" id="rRange"></div>
-      <div class="plan" id="rPlan"></div>
-      <ul class="lines" id="rLines"></ul>
-      <div id="rBudget"></div>
-      <div class="pay">
-        <div><b id="rHalf1">RD$0</b>50% al cotizar, para empezar tu web</div>
-        <div><b id="rHalf2">RD$0</b>50% el día de la entrega</div>
-      </div>
-      <div class="note ok" style="margin-top:12px">🛠 <b>1 año de mantenimiento GRATIS.</b> Luego <span id="rMaint">RD$3,000</span> al año para cambios, soporte y mantener tu web en línea.</div>
-      <div class="rate" id="rRate"></div>
-    </div>
-    <div class="cta">
-      <a class="btn wa" id="sendWa" href="#" target="_blank" rel="noopener">💬 Enviar mi cotización por WhatsApp</a>
-      <a class="btn ghost" id="sendMail" href="#">✉ Enviar por correo</a>
-      <button class="btn ghost" id="restart" type="button">↺ Hacer otra cotización</button>
-    </div>
-    <p class="small">Este precio es una estimación según tus respuestas. Lo confirmamos contigo por WhatsApp antes de empezar, sin compromiso.</p>
-    <div class="summary" id="rSummary"></div>
-  </section>
+<section class="sec"><div class="w">
+  <h2>Cómo trabajamos</h2>
+  <ol class="steps">
+    <li><b>Cotizas</b><span>Tocas opciones durante 1 minuto y ves tu precio.</span></li>
+    <li><b>Apartas</b><span>Pagas el 50% y nos mandas tus fotos y textos. Si te faltan, te ayudamos.</span></li>
+    <li><b>La diseñamos</b><span>Lista en 1 a 2 semanas, o en 3 a 5 días con entrega urgente (+25%).</span></li>
+    <li><b>Sale en línea</b><span>La revisas, pagas el otro 50% y la entregamos con tu dominio.</span></li>
+  </ol>
+</div></section>
 
-  <footer>
-    ViRav Studio · Páginas web a la medida<br>
-    📍 Las Terrenas, Samaná, República Dominicana · Servicio en todo el país<br>
-    WhatsApp <a href="https://wa.me/18292764724" target="_blank" rel="noopener">829-276-4724</a> · <a href="mailto:virav.soporte@gmail.com">virav.soporte@gmail.com</a>
-  </footer>
-</div>
+<section class="sec price" id="precio"><div class="w">
+  <div><p>Desde</p><strong>RD$4,000</strong><p>Unos US$65. El precio final depende de lo que elijas.</p></div>
+  <div><h2>Pregunta por tu descuento</h2><p style="margin-top:16px">Estamos abiertos a ofrecerte un descuento según el precio de tu página. Cotiza, mándanos el resultado por WhatsApp y te decimos cuánto podemos rebajarte.</p><a class="btn" href="cotizacion/">Ver mi precio</a></div>
+</div></section>
 
-<script>
-(function(){
-  var WA='18292764724', MAIL='virav.soporte@gmail.com', BASE=4000, MAINT=3000;
-  /* Tasa para mostrar precios en dólares: US$1 = RD$62 (referencia del Banco Central, dic. 2026). Cámbiala aquí si sube o baja. */
-  var RATE=62, cur='DOP';
-  try{ cur=localStorage.getItem('virav_cur') || ((Intl.DateTimeFormat().resolvedOptions().timeZone||'')==='America/Santo_Domingo'?'DOP':'USD'); }catch(e){}
-  if(cur!=='USD')cur='DOP';
-  /* Convierte un monto en RD$ a la moneda elegida (en dólares, redondeado a múltiplos de 5) */
-  function conv(dop){return cur==='USD'?Math.round(dop/RATE/5)*5:dop}
-  function step(){return cur==='USD'?5:100}
-  /* p: monto fijo en RD$; pct: recargo porcentual; inc: incluido sin costo */
-  var Q=[
-    {id:'tipo',t:'¿Qué tipo de negocio tienes?',h:'Elige el que más se parezca.',opts:[
-      {e:'🍽',l:'Restaurante, cafetería o comida',p:0},
-      {e:'💇',l:'Salón, barbería o belleza',p:0},
-      {e:'🩺',l:'Clínica, consultorio o salud',p:0},
-      {e:'🏝',l:'Hotel, villa, tours o turismo',p:0},
-      {e:'🛍',l:'Tienda o venta de productos',p:0},
-      {e:'💼',l:'Servicios profesionales',s:'Abogado, contable, consultor…',p:0},
-      {e:'🏡',l:'Bienes raíces o construcción',p:0},
-      {e:'🎓',l:'Educación, iglesia u ONG',p:0},
-      {e:'🎨',l:'Marca personal o portafolio',s:'Artista, fotógrafo, creador…',p:0},
-      {e:'✨',l:'Otro tipo de negocio',p:0}]},
-    {id:'meta',multi:true,t:'¿Para qué quieres tu página web?',h:'Puedes elegir varias.',opts:[
-      {e:'🔎',l:'Que me encuentren en Google',inc:1},
-      {e:'💬',l:'Recibir clientes por WhatsApp',inc:1},
-      {e:'📋',l:'Mostrar mi menú, catálogo o precios',inc:1},
-      {e:'📅',l:'Recibir reservas o citas',p:0,note:'(se cotiza en funciones)'},
-      {e:'🛒',l:'Vender productos en línea',p:0},
-      {e:'⭐',l:'Verme más profesional y confiable',inc:1}]},
-    {id:'tam',t:'¿Qué tamaño necesitas?',h:'Si no estás seguro, elige la primera.',one:true,opts:[
-      {e:'📄',l:'Una sola página (landing)',s:'Todo en una página: inicio, servicios, galería, contacto. Ideal para empezar.',p:0,tag:'Incluido'},
-      {e:'📑',l:'Web de 3 a 5 páginas',s:'Inicio, Nosotros, Servicios, Galería y Contacto por separado.',p:3000,tag:'+RD$3,000'},
-      {e:'🗂',l:'Web grande de 6 a 10 páginas',s:'Para negocios con muchos servicios, sucursales o secciones.',p:7000,tag:'+RD$7,000'}]},
-    {id:'func',multi:true,t:'¿Qué funciones quieres?',h:'Elige todas las que necesites. Lo marcado "Incluido" no cuesta extra.',opts:[
-      {e:'💬',l:'Botón de WhatsApp',inc:1,tag:'Incluido'},
-      {e:'🗺',l:'Mapa de ubicación',inc:1,tag:'Incluido'},
-      {e:'🖼',l:'Galería de fotos',inc:1,tag:'Incluido'},
-      {e:'✉️',l:'Formulario de contacto',inc:1,tag:'Incluido'},
-      {e:'📅',l:'Sistema de reservas o citas',p:3000,tag:'+RD$3,000'},
-      {e:'🛒',l:'Tienda en línea con carrito',p:8000,tag:'+RD$8,000'},
-      {e:'💳',l:'Pagos en línea con tarjeta',p:4000,tag:'+RD$4,000'},
-      {e:'🌎',l:'Web en español e inglés',p:2500,tag:'+RD$2,500'},
-      {e:'📰',l:'Blog o sección de noticias',p:2000,tag:'+RD$2,000'},
-      {e:'📲',l:'Conectar Instagram y Facebook',inc:1,tag:'Incluido'}]},
-    {id:'cont',t:'¿Tienes los textos y las fotos?',one:true,opts:[
-      {e:'✅',l:'Sí, tengo todo listo',s:'Me envías tus textos, fotos y datos.',p:0,tag:'Incluido'},
-      {e:'🤝',l:'Tengo algo, ayúdenme con el resto',bl:'Ayuda con textos y fotos',s:'Mejoramos tus textos y buscamos fotos profesionales.',p:1500,tag:'+RD$1,500'},
-      {e:'✍️',l:'Necesito que lo hagan todo',bl:'Redacción de textos y fotos',s:'Redactamos todos los textos y conseguimos las fotos.',p:3000,tag:'+RD$3,000'}]},
-    {id:'logo',t:'¿Tienes logo?',one:true,opts:[
-      {e:'👍',l:'Sí, ya tengo logo',p:0,tag:'Incluido'},
-      {e:'🎨',l:'No, necesito un logo nuevo',bl:'Diseño de logo',s:'Diseñamos tu logo con 2 propuestas.',p:2000,tag:'+RD$2,000'},
-      {e:'🙂',l:'No, solo pongan mi nombre bonito',s:'Usamos tu nombre con una letra elegante.',p:0,tag:'Incluido'}]},
-    {id:'estilo',t:'¿Cómo quieres que se vea?',h:'Esto no cambia el precio, nos ayuda a diseñar.',opts:[
-      {e:'⚪',l:'Moderno y minimalista',inc:1},
-      {e:'✨',l:'Elegante y de lujo',inc:1},
-      {e:'🌈',l:'Colorido y alegre',inc:1},
-      {e:'🌙',l:'Oscuro y tecnológico',inc:1},
-      {e:'🌿',l:'Natural y relajado',inc:1},
-      {e:'🤷',l:'Que ustedes elijan',inc:1}]},
-    {id:'tiempo',t:'¿Para cuándo la necesitas?',one:true,opts:[
-      {e:'🐢',l:'Sin prisa (2 a 3 semanas)',p:0,tag:'Precio normal'},
-      {e:'🚶',l:'Normal (1 a 2 semanas)',p:0,tag:'Precio normal'},
-      {e:'⚡',l:'Urgente (3 a 5 días)',pct:25,tag:'+25%'}]},
-    {id:'pres',t:'¿Cuánto estás dispuesto a invertir?',h:'Así ajustamos la propuesta a tu bolsillo.',one:true,opts:[
-      {e:'💵',l:'RD$4,000 a RD$6,000',min:4000,max:6000},
-      {e:'💰',l:'RD$6,000 a RD$10,000',min:6000,max:10000},
-      {e:'💎',l:'RD$10,000 a RD$20,000',min:10000,max:20000},
-      {e:'🚀',l:'Más de RD$20,000',min:20000,max:1e9}]}
-  ];
-  var A={}, i=0;
-  var $=function(id){return document.getElementById(id)};
-  function fmt(n){return (cur==='USD'?'US$':'RD$')+Math.round(n).toLocaleString('en-US')}
-  function optTag(q,o){
-    if(q.id==='pres') return '';
-    return o.p ? '+'+fmt(conv(o.p)) : (o.tag||'');
-  }
-  function optLabel(q,o){
-    if(q.id!=='pres') return o.l;
-    return o.max>=1e9 ? 'Más de '+fmt(conv(o.min)) : fmt(conv(o.min))+' a '+fmt(conv(o.max));
-  }
-  function show(id){['intro','quiz','result'].forEach(function(s){$(s).classList.toggle('hide',s!==id)});window.scrollTo({top:0,behavior:'smooth'})}
+<section class="sec"><div class="w">
+  <h2>Preguntas frecuentes</h2>
+  <div class="faq">
+    <details open><summary>¿Cotizar me compromete a algo?</summary><p>No. Ves tu precio al momento y tú decides si nos lo envías.</p></details>
+    <details><summary>No tengo logo ni textos. ¿Puedo pedirla?</summary><p>Sí. Al cotizar marcas lo que tienes y lo que te falta, y trabajamos a partir de ahí.</p></details>
+    <details><summary>¿Qué pasa después del primer año?</summary><p>El mantenimiento cuesta RD$3,000 al año. Si prefieres no seguir, te entregamos los archivos de tu página.</p></details>
+    <details><summary>¿Solo trabajan en Las Terrenas?</summary><p>Estamos en Las Terrenas, Samaná, y damos servicio en todo el país.</p></details>
+  </div>
+</div></section>
+</main>
 
-  function calc(){
-    var lines=[{l:'Página web profesional a la medida + dominio .com',v:conv(BASE)}], total=conv(BASE);
-    ['tam','func','cont','logo'].forEach(function(k){
-      var q=Q.filter(function(x){return x.id===k})[0], sel=A[k]||[];
-      sel.forEach(function(ix){var o=q.opts[ix]; if(o.p){lines.push({l:o.bl||o.l,v:conv(o.p)});total+=conv(o.p)}});
-    });
-    var t=A.tiempo&&Q[7].opts[A.tiempo[0]];
-    if(t&&t.pct){var r=Math.round(total*t.pct/100/step())*step();lines.push({l:'Entrega urgente (3 a 5 días)',v:r});total+=r}
-    var sub=conv(BASE)+conv((A.tam&&Q[2].opts[A.tam[0]].p)||0);
-    return {lines:lines,total:total,essential:sub};
-  }
-  function planName(t){if(cur==='USD')t=t*RATE;return t<=6000?'Plan Básico':t<=11000?'Plan Profesional':t<=20000?'Plan Negocio':'Plan Premium'}
-
-  function render(){
-    var q=Q[i], sel=A[q.id]||[];
-    $('bar').style.width=((i)/Q.length*100)+'%';
-    $('stepn').textContent='Pregunta '+(i+1)+' de '+Q.length;
-    var c=calc(); $('live').textContent= i>1 ? 'Vas en '+fmt(c.total) : '';
-    var h='<div class="q"><h2>'+q.t+'</h2>'+(q.h?'<p class="hint">'+q.h+'</p>':'<p class="hint">&nbsp;</p>')+'<div class="opts'+(q.one?' one':'')+'">';
-    q.opts.forEach(function(o,ix){
-      h+='<button type="button" class="opt'+(sel.indexOf(ix)>-1?' on':'')+'" data-ix="'+ix+'"><span class="e">'+o.e+'</span><span><b>'+optLabel(q,o)+'</b>'+(o.s?'<small>'+o.s+'</small>':'')+(optTag(q,o)?'<span class="tag">'+optTag(q,o)+'</span>':'')+'</span></button>';
-    });
-    $('qbox').innerHTML=h+'</div></div>';
-    $('back').style.visibility='visible';
-    $('next').disabled=!sel.length;
-    $('next').textContent= i===Q.length-1 ? 'Ver mi cotización ✓' : 'Siguiente →';
-    Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(b){
-      b.addEventListener('click',function(){
-        var ix=+b.getAttribute('data-ix'), cur=A[q.id]||[];
-        if(q.multi){var p=cur.indexOf(ix); if(p>-1)cur.splice(p,1); else cur.push(ix); A[q.id]=cur; render();}
-        else{A[q.id]=[ix]; render(); setTimeout(next,260);}
-      });
-    });
-  }
-  function next(){ if(!(A[Q[i].id]||[]).length)return; if(i<Q.length-1){i++;render();window.scrollTo({top:0,behavior:'smooth'})} else result(); }
-  function txt(k){var q=Q.filter(function(x){return x.id===k})[0];return (A[k]||[]).map(function(ix){return optLabel(q,q.opts[ix])}).join(', ')}
-
-  function result(){
-    var c=calc(), b0=Q[8].opts[A.pres[0]], b={min:conv(b0.min),max:b0.max>=1e9?1e12:conv(b0.max)}, total=c.total;
-    $('rPrice').textContent=fmt(total);
-    $('rRange').textContent='Rango estimado: '+fmt(total)+' – '+fmt(Math.round(total*1.1/step())*step());
-    $('rPlan').textContent='★ '+planName(total);
-    $('rLines').innerHTML=c.lines.map(function(x){return '<li><span>'+x.l+'</span><span>'+fmt(x.v)+'</span></li>'}).join('')+
-      '<li class="inc"><span>WhatsApp, mapa, galería, formulario y redes</span><span>Incluido</span></li>'+
-      '<li class="inc"><span>1 año de mantenimiento</span><span>Gratis</span></li>';
-    var msg='';
-    if(total<=b.max&&total>=b.min) msg='<div class="note ok">✅ <b>¡Está dentro de tu presupuesto!</b> Podemos empezar cuando quieras.</div>';
-    else if(total<b.min) msg='<div class="note ok">✅ <b>Te sobra presupuesto.</b> Con lo que tienes pensado podemos agregarte más funciones o secciones. Pregúntanos qué te recomendamos.</div>';
-    else{
-      var ess=Math.max(conv(BASE),Math.min(c.essential,b.max));
-      msg='<div class="note warn">💡 <b>Tu web completa supera tu presupuesto.</b> Te proponemos empezar con una <b>versión esencial desde '+fmt(ess)+'</b> e ir agregando funciones después, cuando te convenga.</div>';
-    }
-    $('rBudget').innerHTML=msg;
-    var h1=cur==='USD'?Math.round(total/2):Math.round(total/2/100)*100;
-    $('rHalf1').textContent=fmt(h1); $('rHalf2').textContent=fmt(total-h1);
-    $('rMaint').textContent=fmt(conv(MAINT));
-    $('rRate').textContent= cur==='USD' ? 'Precios en dólares estadounidenses, calculados a RD$'+RATE+' por US$1.' : '';
-    var rows=[['Negocio',txt('tipo')],['Objetivo',txt('meta')],['Tamaño',txt('tam')],['Funciones',txt('func')],['Textos y fotos',txt('cont')],['Logo',txt('logo')],['Estilo',txt('estilo')],['Entrega',txt('tiempo')],['Presupuesto',txt('pres')]];
-    $('rSummary').innerHTML='<b>Tus respuestas</b><br>'+rows.map(function(r){return '<b>'+r[0]+':</b> '+r[1]}).join('<br>');
-    var plain='Hola ViRav Studio 👋 Hice la *Cotización Inteligente* y quiero mi página web.\n\n'+
-      rows.map(function(r){return '• *'+r[0]+':* '+r[1]}).join('\n')+
-      '\n\n💰 *Cotización estimada: '+fmt(total)+'* ('+planName(total)+')'+(cur==='USD'?' — en dólares':'')+'\nMi nombre es: ';
-    $('sendWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(plain);
-    $('sendMail').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Cotización Inteligente — '+fmt(total))+'&body='+encodeURIComponent(plain.replace(/\*/g,''));
-    $('bar').style.width='100%';
-    show('result');
-  }
-  function setCur(c){
-    cur=c; try{localStorage.setItem('virav_cur',c)}catch(e){}
-    Array.prototype.forEach.call(document.querySelectorAll('.cur button'),function(b){var on=b.getAttribute('data-cur')===c;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
-    $('perkFrom').textContent=fmt(conv(BASE));
-    if(!$('quiz').classList.contains('hide')) render();
-    else if(!$('result').classList.contains('hide')) result();
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('.cur button'),function(b){b.addEventListener('click',function(){setCur(b.getAttribute('data-cur'))})});
-  setCur(cur);
-  $('start').addEventListener('click',function(){i=0;show('quiz');render()});
-  $('next').addEventListener('click',next);
-  $('back').addEventListener('click',function(){ if(i>0){i--;render()} else show('intro') });
-  $('restart').addEventListener('click',function(){A={};i=0;show('intro')});
-})();
-</script>
+<footer class="sec"><div class="w">
+  <h2>Mira cuánto cuesta la tuya</h2>
+  <div class="cta"><a class="btn" href="cotizacion/">Cotizar mi página</a><a class="btn line" href="https://wa.me/18292764724?text=Hola%2C%20vi%20sus%20demos%20y%20quiero%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web." target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+  <div class="con"><span>ViRav Studio, Las Terrenas, Samaná</span><a href="https://wa.me/18292764724" target="_blank" rel="noopener">829-276-4724</a><a href="mailto:virav.soporte@gmail.com">virav.soporte@gmail.com</a></div>
+</div></footer>
 </body>
 </html>

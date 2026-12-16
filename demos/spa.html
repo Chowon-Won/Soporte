@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo de spa</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:light;--sea:#0b3f47;--peach:#ffd9c4;--pink:#c9184f;--ink:#12292d;--paper:#fffaf6}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,46px)}p{margin:0}
+.band{padding:clamp(44px,7vw,88px) max(5vw,18px)}.in{max-width:1120px;margin:auto}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border:0;border-radius:30px;background:var(--pink);color:#fff;font-weight:700;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style><meta name="robots" content="noindex">
+</head><body>
+
+<style>
+.note{background:var(--sea);color:#fff;font-size:14px;text-align:center;padding:9px 16px}
+header{position:relative;background:var(--peach);overflow:hidden}
+nav{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px max(5vw,18px);max-width:1240px;margin:auto}
+nav b{font:400 25px "Young Serif",Georgia,serif;color:var(--sea)}
+.lang{display:flex;background:#fff;border-radius:24px;padding:3px}.lang button{border:0;background:none;min-width:44px;height:44px;border-radius:22px;font-weight:700;font-size:15px}.lang [aria-pressed=true]{background:var(--sea);color:#fff}
+.hero{position:relative;z-index:2;max-width:1240px;margin:auto;padding:clamp(14px,3vw,44px) max(5vw,18px) 0}
+.hero h1{font-size:clamp(39px,6.4vw,66px);max-width:12em;color:var(--sea)}.hero p{max-width:33em;margin:16px 0 22px;font-size:18px}
+.art{display:block;width:100%;height:clamp(310px,44vw,540px);margin-top:-18px}
+</style>
+<p class="note" data-t="note">Página de muestra de ViRav Studio. El negocio, los precios y los datos son inventados.</p>
+<header>
+<nav><b>Marola Spa</b><div class="lang" role="group" aria-label="Idioma"><button id="l0" aria-pressed="true" lang="es">ES</button><button id="l1" aria-pressed="false" lang="en">EN</button><button id="l2" aria-pressed="false" lang="fr">FR</button></div></nav>
+<div class="hero"><h1 data-t="h1">Tu masaje, a pasos del mar</h1><p data-t="lead">Masajes, faciales y uñas en el spa, o en tu villa. Elige, pide tu hora por WhatsApp y nosotros nos encargamos del resto.</p><a class="go" href="#cita" data-t="cta">Pedir mi cita</a></div>
+<svg class="art" viewBox="0 0 1200 540" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#ffd9c4"/><stop offset="1" stop-color="#ffb49d"/></linearGradient><linearGradient id="w" x2="0" y2="1"><stop stop-color="#2f9fa4"/><stop offset="1" stop-color="#6fcbc4"/></linearGradient></defs>
+<path fill="url(#s)" d="M0 0h1200v330H0z"/><circle cx="690" cy="210" r="88" fill="#fff1dc"/>
+<path fill="#e79a8c" d="M0 262q120-64 250-30t240 38q60 14 110 18v42H0z"/><path fill="#c97a7c" d="M1200 226q-130-26-240 24t-230 40v40h470z"/>
+<path fill="url(#w)" d="M0 286h1200v150H0z"/><path fill="#fff1dc" opacity=".75" d="M625 296h130v7H625zm-30 24h190v7H595zm40 25h125v7H635zm-60 27h210v7H575z"/>
+<path fill="#e9fbf6" d="M0 408q150-30 320-8t340-2 300 4 240-8v40H0z"/><path fill="#ffe6cd" d="M0 422q160-28 330-8t340-2 290 6 240-8v130H0z"/><path fill="#f3cba9" d="M0 494q300-34 620-8t580-14v68H0z"/>
+<!-- palapa -->
+<path fill="#d8a983" d="M300 478q230-26 600 4 20 16-30 22-320 20-560 0-40-10-10-26z"/>
+<g fill="#7a4632"><path d="M372 190h17v296h-17zM812 190h17v298h-17z"/></g><g fill="#9d6146"><path d="M372 190h6v296h-6zM812 190h6v298h-6z"/></g>
+<path fill="#fff" opacity=".9" d="M389 192q70 6 96 0-14 84-70 152l-14 120q-8 8-12 0z"/><path fill="#f3d9d0" d="M389 192h38q0 90-26 152l-12 100z"/><path fill="#fff" opacity=".9" d="M812 192q-70 6-96 0 14 84 70 152l14 120q8 8 12 0z"/>
+<path fill="#b87b4c" d="M600 34Q430 120 322 214q278 26 556 0Q770 120 600 34z"/><path fill="#935a36" d="M600 34q40 100 52 190 120-2 226-10Q770 120 600 34z"/>
+<g stroke="#d79c66" stroke-width="4" fill="none" opacity=".8"><path d="M600 40Q480 130 400 214M600 40Q540 130 500 220M600 40q-8 100-12 184"/></g><path fill="#7d4a2c" d="m322 214 14 20 18-16 20 22 24-18 22 22 24-20 24 22 26-20 26 22 26-22 26 22 28-22 26 22 26-22 26 20 24-22 26 20 24-22 22 20 L878 214Q600 240 322 214z"/>
+<!-- camilla -->
+<path fill="#e2b48e" d="M470 482q130-12 280 0 14 10-12 12-130 8-256 0-24-4-12-12z"/><g fill="#7a4632"><path d="M492 408h13v78h-13zM706 408h13v78h-13zM492 448h227v9H492z"/></g>
+<path fill="#fff" d="M468 376q0-12 14-12h248q14 0 14 12v26H468z"/><path fill="#ead7d3" d="M468 394h276v12q-138 8-276 0z"/><path fill="#c9184f" d="M560 362h108v74q-54 8-108 0z"/><path fill="#9f0f3c" d="M640 362h28v74q-14 3-28 3z"/><rect x="478" y="340" width="66" height="27" rx="13" fill="#fff5ee"/><path fill="#ead7d3" d="M480 358q30 8 62 0-3 9-12 9h-38q-9 0-12-9z"/>
+<g fill="#fff5ee"><rect x="682" y="350" width="50" height="14" rx="7"/><rect x="686" y="337" width="42" height="14" rx="7"/></g>
+<!-- palma y flor -->
+<path fill="#8a5540" d="M1032 498q34-160 4-330l20-4q36 170 12 334z"/><g fill="#0b5b55"><path d="M1044 168q-90-70-190 8 110-24 190-8zM1044 168q-60-110-176-96 110 26 176 96zM1044 168q20-110 130-130-70 50-130 130zM1044 168q100-50 170 40-80-40-170-40z"/></g><g fill="#0b3f47"><path d="M1044 168q-90 10-120 110 50-74 120-110zM1044 168q70 30 80 130-30-80-80-130z"/></g>
+<g transform="translate(130 455)"><g fill="#0b5b55"><path d="M0 60Q-120 30-130-70-20-50 0 60z"/><path d="M0 60Q110 40 150-50 30-50 0 60z"/></g><path fill="#0b3f47" d="M0 60Q-70 10-130-70-20-50 0 60z"/><g fill="#e0305f"><ellipse cx="0" cy="-44" rx="30" ry="42"/><ellipse cx="42" cy="-12" rx="30" ry="42" transform="rotate(72 42 -12)"/><ellipse cx="26" cy="36" rx="30" ry="42" transform="rotate(144 26 36)"/><ellipse cx="-26" cy="36" rx="30" ry="42" transform="rotate(216 -26 36)"/><ellipse cx="-42" cy="-12" rx="30" ry="42" transform="rotate(288 -42 -12)"/></g><circle r="17" fill="#9f0f3c"/><path d="M0 0q22-34 48-50" stroke="#ffe08a" stroke-width="8" stroke-linecap="round" fill="none"/></g>
+</svg></header>
+
+<style>
+#cita{background:#fff}.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);margin-top:30px;align-items:start}
+.sv{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:18px 0;border-top:1px solid #e5d8d0;cursor:pointer}.sv input{width:24px;height:24px;margin:2px 0;accent-color:var(--pink)}.sv strong{font-size:19px}.sv small{display:block;font-size:15px;color:#4a5f63}.sv em{font-style:normal;font-weight:700;white-space:nowrap;text-align:right}.sv em small{font-weight:400}
+.box{background:var(--sea);color:#fff;border-radius:22px;padding:clamp(20px,3vw,30px);position:sticky;top:16px}.box h3{font-size:27px;margin-bottom:16px}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.f label{font-size:14px;font-weight:600}.f input,.f select{display:block;width:100%;height:48px;margin-top:4px;border:0;border-radius:10px;padding:0 11px;background:#fff;color:var(--ink);font-size:16px}
+.msg{margin:18px 0 14px;background:#dcf8d0;color:#10281a;border-radius:4px 16px 16px 16px;padding:14px 16px;font-size:16px;white-space:pre-line}.tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin-bottom:14px}.tot output{font:400 29px "Young Serif",Georgia,serif}.box .go{width:100%}.say{font-size:15px;margin-top:12px;min-height:24px}
+@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}.box{position:static}}
+</style>
+<main><section class="band" id="cita"><div class="in"><h2 data-t="h2">Elige lo que te provoca</h2><div class="grid"><div id="list"></div>
+<div class="box"><h3 data-t="bk">Tu cita</h3><div class="f">
+<label><span data-t="day">Día</span><input type="date" id="day"></label><label><span data-t="hour">Hora</span><select id="hour"></select></label>
+<label><span data-t="ppl">Personas</span><select id="ppl"><option>1<option selected>2<option>3<option>4</select></label><label><span data-t="where">Lugar</span><select id="where"></select></label></div>
+<p class="msg" id="msg" aria-live="polite"></p><div class="tot"><span data-t="tot">Total estimado</span><output id="sum"></output></div><button class="go" id="send" data-t="send">Enviar por WhatsApp</button><p class="say" id="say" role="status"></p></div></div></div></section>
+
+<style>
+.villa{background:var(--pink);color:#fff}.villa .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 60px;align-items:center}.villa p{font-size:19px}
+.info{background:var(--peach)}.info dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin:30px 0 0}.info dt{font:400 23px "Young Serif",Georgia,serif;color:var(--sea);margin-bottom:6px}.info dd{margin:0;white-space:pre-line}
+footer{background:var(--sea);color:#fff}footer .in{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}footer b{font:400 28px "Young Serif",Georgia,serif}footer a{color:#fff;display:inline-block;padding:10px 0}
+@media(max-width:700px){.villa .in,.info dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band villa"><div class="in"><h2 data-t="vh">¿Prefieres quedarte en la villa?</h2><p data-t="vp">Llevamos la camilla, los aceites, las toallas y la música. Tú solo dinos dónde te hospedas. El servicio a domicilio cuesta RD$500 por visita.</p></div></section>
+<section class="band info"><div class="in"><h2 data-t="ih">Antes de venir</h2><dl><div><dt data-t="a1">Horario</dt><dd data-t="b1">Lunes a sábado, 9:00 a.m. a 8:00 p.m.
+Domingo, con cita.</dd></div><div><dt data-t="a2">Pago</dt><dd data-t="b2">Efectivo, transferencia o tarjeta.
+Pesos, dólares o euros.</dd></div><div><dt data-t="a3">Avísanos</dt><dd data-t="b3">Si estás embarazada, tienes una lesión o alguna alergia, dínoslo al pedir tu cita.</dd></div></dl></div></section></main>
+<footer class="band"><div class="in"><b>Marola Spa</b><span data-t="ft">Las Terrenas, Samaná</span><a href="../cotizacion/" data-t="by">Página de muestra por ViRav Studio. Cotiza la tuya.</a></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),E={
+note:['Sample page by ViRav Studio. The business, prices and details are made up.','Page de démonstration de ViRav Studio. L’établissement, les prix et les informations sont fictifs.'],
+h1:['Your massage, steps from the sea','Votre massage, à deux pas de la mer'],
+lead:['Massages, facials and nails at the spa, or at your villa. Choose, ask for your time on WhatsApp, and we take care of the rest.','Massages, soins du visage et ongles au spa ou dans votre villa. Choisissez, demandez votre horaire sur WhatsApp et nous nous occupons du reste.'],
+cta:['Book my visit','Prendre rendez-vous'],h2:['Choose what you feel like','Choisissez ce qui vous fait envie'],bk:['Your visit','Votre rendez-vous'],day:['Day','Jour'],hour:['Time','Heure'],ppl:['People','Personnes'],where:['Place','Lieu'],tot:['Estimated total','Total estimé'],send:['Send on WhatsApp','Envoyer sur WhatsApp'],
+vh:['Rather stay at the villa?','Vous préférez rester à la villa ?'],vp:['We bring the table, oils, towels and music. Just tell us where you are staying. Home service costs RD$500 per visit.','Nous apportons la table, les huiles, les serviettes et la musique. Dites-nous simplement où vous logez. Le service à domicile coûte RD$500 par visite.'],
+ih:['Before you come','Avant de venir'],a1:['Hours','Horaires'],b1:['Monday to Saturday, 9:00 am to 8:00 pm.\nSunday by appointment.','Du lundi au samedi, de 9 h à 20 h.\nLe dimanche sur rendez-vous.'],a2:['Payment','Paiement'],b2:['Cash, bank transfer or card.\nPesos, dollars or euros.','Espèces, virement ou carte.\nPesos, dollars ou euros.'],a3:['Let us know','Prévenez-nous'],b3:['If you are pregnant, injured or have any allergy, tell us when you book.','Si vous êtes enceinte, blessée ou allergique, dites-le-nous en réservant.'],
+ft:['Las Terrenas, Samaná','Las Terrenas, Samaná'],by:['Sample page by ViRav Studio. Get a quote for yours.','Page de démonstration par ViRav Studio. Demandez un devis.']};
+const S=[[['Masaje relajante','Relaxing massage','Massage relaxant'],['Presión suave con aceite de coco.','Gentle pressure with coconut oil.','Pression douce à l’huile de coco.'],60,2500],
+[['Masaje profundo','Deep tissue massage','Massage profond'],['Para espalda y hombros cargados.','For a tight back and shoulders.','Pour le dos et les épaules tendus.'],60,3000],
+[['Piedras calientes','Hot stones','Pierres chaudes'],['Calor y masaje de cuerpo completo.','Heat and a full-body massage.','Chaleur et massage du corps entier.'],75,3800],
+[['Facial hidratante','Hydrating facial','Soin hydratant'],['Limpieza, mascarilla y masaje facial.','Cleanse, mask and face massage.','Nettoyage, masque et massage du visage.'],50,2200],
+[['Alivio después del sol','After-sun care','Soin après-soleil'],['Aloe fresco para la piel acalorada.','Fresh aloe for overheated skin.','Aloe frais pour la peau échauffée.'],40,1800],
+[['Manicure y pedicure','Manicure and pedicure','Manucure et pédicure'],['Con esmalte en gel.','With gel polish.','Avec vernis semi-permanent.'],90,1900]];
+const W=[['En el spa','At the spa','Au spa'],['En mi villa u hotel','At my villa or hotel','Dans ma villa ou mon hôtel']],loc=['es-DO','en-US','fr-FR'],pick=new Set([0]);let L=0;
+document.querySelectorAll('[data-t]').forEach(e=>E[e.dataset.t].unshift(e.textContent));
+const d=new Date();d.setDate(d.getDate()+1);if(!d.getDay())d.setDate(d.getDate()+1);
+const iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');$('day').value=iso(d);$('day').min=iso(new Date());
+const money=n=>'RD$'+n.toLocaleString('en-US');
+function upd(){const P=+$('ppl').value,v=$('where').value==='1',t=[...pick].reduce((a,i)=>a+S[i][3],0)*P+(v&&pick.size?500:0);
+$('sum').textContent=money(t);$('say').textContent='';const n=[...pick].sort().map(i=>'• '+S[i][0][L]).join('\n'),[y,m,q]=($('day').value||iso(d)).split('-'),
+D=new Date(y,m-1,q).toLocaleDateString(loc[L],{weekday:'long',day:'numeric',month:'long'}),H=$('hour').selectedOptions[0].textContent,w=W[+v][L];
+$('msg').textContent=pick.size?[`¡Hola! Quiero una cita para ${P} ${P>1?'personas':'persona'}:\n${n}\n${D}, ${H}\n${w}`,`Hi! I'd like to book for ${P} ${P>1?'people':'person'}:\n${n}\n${D}, ${H}\n${w}`,`Bonjour ! Je voudrais réserver pour ${P} ${P>1?'personnes':'personne'} :\n${n}\n${D}, ${H}\n${w}`][L]:['Elige al menos un servicio.','Choose at least one service.','Choisissez au moins un soin.'][L];$('send').disabled=!pick.size;$('send').style.opacity=pick.size?1:.5}
+function draw(){document.documentElement.lang=['es','en','fr'][L];document.querySelectorAll('[data-t]').forEach(e=>e.textContent=E[e.dataset.t][L]);[0,1,2].forEach(i=>$('l'+i).setAttribute('aria-pressed',i===L));
+$('list').innerHTML=S.map((s,i)=>`<label class="sv"><input type="checkbox" id="s${i}" ${pick.has(i)?'checked':''}><span><strong>${s[0][L]}</strong><small>${s[1][L]}</small></span><em>${money(s[3])}<small>${s[2]} min</small></em></label>`).join('');
+const h=$('hour').value||'16',w=$('where').value||'0';$('hour').innerHTML=[9,10,11,12,13,14,15,16,17,18].map(x=>`<option value="${x}">${L===2?x+' h':(x%12||12)+':00 '+(L?(x<12?'am':'pm'):(x<12?'a.m.':'p.m.'))}</option>`).join('');$('hour').value=h;$('where').innerHTML=W.map((x,i)=>`<option value="${i}">${x[L]}</option>`).join('');$('where').value=w;upd()}
+[0,1,2].forEach(i=>$('l'+i).onclick=()=>{L=i;draw()});$('list').onchange=e=>{const i=+e.target.id.slice(1);e.target.checked?pick.add(i):pick.delete(i);upd()};['day','hour','ppl','where'].forEach(i=>$(i).onchange=upd);
+$('send').onclick=()=>$('say').textContent=['Muestra: en la página real, aquí se abre el WhatsApp del negocio con este mensaje ya escrito.','Sample: on the real page, this opens the business’s WhatsApp with this message ready.','Démo : sur la vraie page, le WhatsApp de l’établissement s’ouvre avec ce message déjà écrit.'][L];
+draw()}</script><style>.vrbar{position:fixed;z-index:2147483000;left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:9px max(14px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:#0f1b3d;color:#fff;font:500 14px/1.3 Inter,system-ui,sans-serif;box-shadow:0 -6px 24px #0004}.vrbar a{color:#fff;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0}.vrbar a.vrgo{background:#ffd36b;color:#0f1b3d;font-weight:700;text-decoration:none;padding:12px 16px;border-radius:12px;white-space:nowrap}body{padding-bottom:72px!important}</style>
+<div class="vrbar"><span>Demo: negocio inventado.<br><a href="../#demos">Ver más demos</a></span><a class="vrgo" href="../cotizacion/">Quiero una así</a></div>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"],a[href^="tel:"]');if(a)e.preventDefault()},true)</script>
+</body></html>
